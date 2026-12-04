@@ -1,0 +1,224 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nada Achour Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky slim nav, hero with woven-fabric anomaly map, then single-column sections with a left label rail on wide screens. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --fg:#1E1033; --muted:#5E4F7A; --line:#E6DBF5;
+  --accent:#7C3AED; --accent2:#E11D74; --accent3:#F59E0B; --teal:#0EA5A4; --accent-fg:#FFFFFF; --defect:#E11D74; --todo-bg:#FFF3BF; --todo-fg:#5C4400; --chip:#F1E8FF;
+  --display:'Fraunces',Georgia,serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#150A2B; --surface:#21123F; --fg:#F5EEFF; --muted:#BBA9DC; --line:#3B2866;
+  --accent:#B794FF; --accent2:#FF5FA2; --accent3:#FFC145; --teal:#3DE0C8; --accent-fg:#150A2B; --defect:#FF5FA2; --todo-bg:#3A3000; --todo-fg:#FFE58A; --chip:#2E1A55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#150A2B; --surface:#21123F; --fg:#F5EEFF; --muted:#BBA9DC; --line:#3B2866;
+  --accent:#B794FF; --accent2:#FF5FA2; --accent3:#FFC145; --teal:#3DE0C8; --accent-fg:#150A2B; --defect:#FF5FA2; --todo-bg:#3A3000; --todo-fg:#FFE58A; --chip:#2E1A55; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+nav b{font:600 1.05rem var(--display);white-space:nowrap}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto;min-width:0}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav ul a:hover{color:var(--fg)}
+.hero{padding-block:56px 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:600 clamp(2.4rem,6vw,4rem)/1.05 var(--display);margin:0 0 18px;text-wrap:balance}
+.lead{font-size:1.1rem;color:var(--muted);max-width:52ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--accent);font-size:.95rem}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{color:var(--accent);background:transparent}
+.fabric{position:relative;min-width:0}
+.fabric svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.fabric .photo{position:absolute;left:-18px;bottom:-22px;width:30%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.fabric figcaption{font:400 .75rem var(--mono);color:var(--muted);margin-top:30px;text-align:right}
+section{padding-block:48px;border-top:1px solid var(--line)}
+section .wrap{display:grid;grid-template-columns:180px 1fr;gap:32px}
+h2{font:600 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.body{min-width:0}
+.body>p:first-child{margin-top:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-bottom:34px}
+.item:last-child{margin-bottom:0}
+.item h3{font:600 1.25rem/1.3 var(--display);margin:0}
+.item .when{font:400 .85rem var(--mono);color:var(--muted);white-space:nowrap;padding-top:4px}
+.item .role{grid-column:1/-1;color:var(--muted);margin:0}
+.item ul{grid-column:1/-1;margin:8px 0 0;padding-left:20px}
+.item li{margin-bottom:6px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font:500 .78rem var(--mono);background:var(--chip);padding:3px 10px;border-radius:999px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font:600 1.15rem/1.3 var(--display);margin:0}
+.card .year{font:400 .8rem var(--mono);color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;padding-top:6px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.skills h3{font:600 .9rem var(--body);margin:0 0 8px}
+.skills .tags{margin:0}
+.todo{background:var(--todo-bg);color:var(--todo-fg);padding:1px 7px;border-radius:5px;font-size:.88em;font-style:normal}
+.contact{display:grid;gap:12px}
+.contact div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact span.k{font:500 .8rem var(--mono);color:var(--muted);width:72px}
+.contact button{font:500 .8rem var(--mono);background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:.85rem}
+.note{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;font-size:.9rem;color:var(--muted);margin-bottom:24px}
+h1{background:linear-gradient(90deg,var(--accent),var(--accent2) 70%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;padding-bottom:.08em}
+.eyebrow{color:var(--accent2)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.btn.ghost{border-width:2px}
+h2{color:var(--accent)}
+.item .when,.card .year{color:var(--accent2)}
+.fabric .photo{box-shadow:0 0 0 3px var(--accent2)}
+.fabric svg{border:2px solid var(--accent)}
+.card{border-top:5px solid var(--c,var(--accent));box-shadow:0 8px 24px -14px color-mix(in srgb,var(--c,var(--accent)) 60%,transparent)}
+.card:nth-child(1){--c:var(--accent)}
+.card:nth-child(2){--c:var(--accent2)}
+.card:nth-child(3){--c:var(--accent3)}
+.card:nth-child(4){--c:var(--teal)}
+.tag{color:var(--fg)}
+.tag:nth-child(4n+1){background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.tag:nth-child(4n+2){background:color-mix(in srgb,var(--accent2) 18%,transparent)}
+.tag:nth-child(4n+3){background:color-mix(in srgb,var(--accent3) 26%,transparent)}
+.tag:nth-child(4n){background:color-mix(in srgb,var(--teal) 22%,transparent)}
+.skills h3{color:var(--accent2)}
+nav b{color:var(--accent)}
+footer{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent))}
+.portrait{margin:0;justify-self:center;width:min(100%,320px);aspect-ratio:1;padding:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3))}
+.portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 28%;border:6px solid var(--bg)}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  section .wrap{grid-template-columns:1fr;gap:14px}
+  .projects,.skills{grid-template-columns:1fr}
+  .fabric .photo{left:8px}
+  nav b{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<nav><div class="wrap"><b>Nada Achour</b>
+<ul><li><a href="#a-propos">À propos</a></li><li><a href="#experience">Expérience</a></li><li><a href="#projets">Projets</a></li><li><a href="#competences">Compétences</a></li><li><a href="#formation">Formation</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Élève ingénieure en informatique · ISIMM</p>
+<h1>Nada Achour</h1>
+<p class="lead">Je conçois des applications web et mobiles, et j'explore l'IA appliquée à la vision : cette année, la détection de défauts sur des tissus avec des modèles non supervisés.</p>
+<div class="cta"><a class="btn primary" href="#projets">Voir mes projets</a><a class="btn ghost" href="https://github.com/nadaAchour12">GitHub</a><a class="btn ghost" href="#contact">Me contacter</a></div>
+</div>
+<figure class="portrait"><img src="photo.jpg" alt="Portrait de Nada Achour"></figure>
+</div></header>
+
+<section id="a-propos"><div class="wrap"><h2>À propos</h2><div class="body">
+<div class="note">Les zones <span class="todo">surlignées en jaune</span> sont à remplir par toi avant de publier ton portfolio.</div>
+<p>Étudiante en cycle ingénieur à l'ISIMM (Monastir), je travaille entre le développement logiciel et l'intelligence artificielle. J'ai réalisé une plateforme web médicale complète avec authentification sécurisée, puis un stage sur la détection d'anomalies textiles à partir d'images et de vidéos.</p>
+<p>Je suis membre du Computer Club et du Robotics Club, et j'ai animé des ateliers de programmation pour les étudiants de première année.</p>
+<p><span class="todo">À compléter : une phrase sur ce que tu cherches (stage PFA, stage d'été, premier emploi…) et dans quel domaine.</span></p>
+</div></div></section>
+
+<section id="experience"><div class="wrap"><h2>Expérience</h2><div class="body">
+<article class="item">
+<h3>Stagiaire IA · Détection d'anomalies textiles</h3><span class="when">Été 2026</span>
+<p class="role"><span class="todo">Entreprise / lieu à compléter</span></p>
+<ul>
+<li>Développement d'une solution automatisée de détection de défauts sur tissu, à partir d'images et de vidéos.</li>
+<li>Comparaison de modèles non supervisés : PatchCore, PaDiM et EfficientAD.</li>
+<li>Préparation des données image, génération de cartes d'anomalie et localisation des défauts.</li>
+<li>Évaluation selon la précision de détection, le temps d'inférence et la performance en temps réel.</li>
+<li>Exploration de la FFT et de l'analyse de texture dans le domaine fréquentiel, pour travailler avec peu de données annotées.</li>
+<li><span class="todo">Résultat chiffré à ajouter (ex. meilleur modèle, AUROC, images par seconde).</span></li>
+</ul>
+<div class="tags"><span class="tag">PatchCore</span><span class="tag">PaDiM</span><span class="tag">EfficientAD</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">FFT</span></div>
+</article>
+<article class="item">
+<h3>Plateforme web de gestion de rendez-vous médicaux</h3><span class="when">Été 2025</span>
+<p class="role"><span class="todo">Entreprise / lieu à compléter</span></p>
+<ul>
+<li>Conception et développement d'une plateforme médicale sécurisée avec React.js / Next.js et MySQL.</li>
+<li>Authentification et autorisation par JWT pour protéger les données des patients.</li>
+<li>Inscription, connexion, prise de rendez-vous, tableau de bord et gestion du profil.</li>
+<li>Maquettes et interfaces responsives avec Figma et Miro / FigJam.</li>
+<li>Modélisation de la base de données, intégration d'API, tests, débogage et validation.</li>
+</ul>
+<div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Figma</span></div>
+</article>
+</div></div></section>
+
+<section id="projets"><div class="wrap"><h2>Projets</h2><div class="body">
+<div class="projects">
+<article class="card"><span class="year">2025</span><h3>Système de gestion de stock</h3>
+<p>Application de bureau JavaFX avec base SQLite : architecture MVC, opérations CRUD et alertes de stock.</p>
+<div class="tags" style="margin:0"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">SQLite</span></div>
+<p><span class="todo">Capture d'écran + lien du dépôt</span></p>
+<div class="links"><a href="https://github.com/nadaAchour12">Code sur GitHub</a></div></article>
+
+<article class="card"><span class="year">2025</span><h3>Application web de gestion d'étudiants</h3>
+<p>Gestion des données avec JSON et LocalStorage.</p>
+<div class="tags" style="margin:0"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+<p><span class="todo">Lien de démo + lien du dépôt</span></p>
+<div class="links"><a href="https://github.com/nadaAchour12">Code sur GitHub</a></div></article>
+
+<article class="card"><span class="year">2026</span><h3><span class="todo">Nom de l'application Flutter</span></h3>
+<p>Application mobile multiplateforme avec interface réactive.</p>
+<div class="tags" style="margin:0"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">BLoC</span></div>
+<p><span class="todo">Ce que fait l'application, captures, lien du dépôt</span></p>
+<div class="links"><a href="https://github.com/nadaAchour12">Code sur GitHub</a></div></article>
+
+<article class="card"><span class="year">2026</span><h3>Data mining avec FP-Growth</h3>
+<p>Extraction d'itemsets fréquents avec pandas et mlxtend.</p>
+<div class="tags" style="margin:0"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">mlxtend</span></div>
+<p><span class="todo">Jeu de données utilisé, résultat principal, lien du dépôt</span></p>
+<div class="links"><a href="https://github.com/nadaAchour12">Code sur GitHub</a></div></article>
+</div>
+<p style="margin-top:22px;color:var(--muted);font-size:.9rem"><span class="todo">Ajoute ici les autres dépôts de ton GitHub (je n'ai pas pu les lister depuis ici) : nom, description, langage, lien.</span></p>
+</div></div></section>
+
+<section id="competences"><div class="wrap"><h2>Compétences</h2><div class="body"><div class="skills">
+<div><h3>Langages</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span></div></div>
+<div><h3>Développement</h3><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Kotlin</span><span class="tag">.NET</span><span class="tag">ASP.NET Core MVC</span><span class="tag">React</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">REST APIs</span></div></div>
+<div><h3>Intelligence artificielle</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">CNN</span></div></div>
+<div><h3>Bases de données</h3><div class="tags"><span class="tag">SQL</span><span class="tag">SQL Server</span><span class="tag">Firebase</span><span class="tag">SQLite</span></div></div>
+<div><h3>Outils et DevOps</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span></div></div>
+<div><h3>Génie logiciel</h3><div class="tags"><span class="tag">OOP</span><span class="tag">UML</span><span class="tag">MVC</span><span class="tag">BLoC</span><span class="tag">Agile</span></div></div>
+</div></div></div></section>
+
+<section id="formation"><div class="wrap"><h2>Formation</h2><div class="body">
+<article class="item"><h3>Cycle ingénieur en informatique · ISIMM, Monastir</h3><span class="when">2025 – présent</span></article>
+<article class="item"><h3>Cycle préparatoire intégré · ISIMM, Monastir</h3><span class="when">2023 – 2025</span></article>
+<article class="item"><h3>Baccalauréat en mathématiques, mention bien</h3><span class="when">2023</span><p class="role"><span class="todo">Vérifie la mention : ton CV indique « With High Distinction ».</span></p></article>
+<article class="item"><h3>Langues</h3><p class="role" style="grid-column:1/-1">Arabe : langue maternelle · Français : courant · Anglais : intermédiaire</p></article>
+<article class="item"><h3>Vie associative</h3><ul><li>Membre du Computer Club et du Robotics Club.</li><li>Organisation d'ateliers de programmation pour les étudiants de première année.</li></ul></article>
+</div></div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2><div class="body">
+<p style="margin-top:0">Une question, une opportunité de stage ou un projet ? Écris-moi.</p>
+<div class="contact">
+<div><span class="k">E-mail</span><span id="mail">nadaa-chour1234@gmail.com</span><button type="button" data-copy="mail">Copier</button></div>
+<div><span class="k">Téléphone</span><span id="tel">+216 93 386 079</span><button type="button" data-copy="tel">Copier</button></div>
+<div><span class="k">GitHub</span><a href="https://github.com/nadaAchour12">github.com/nadaAchour12</a></div>
+<div><span class="k">LinkedIn</span><span class="todo">Colle ici l'adresse complète de ton profil</span></div>
+<div><span class="k">Lieu</span><span>Sousse, Tunisie</span></div>
+</div></div></div></section>
+
+<footer><div class="wrap">© 2026 Nada Achour</div></footer>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy);
+    var done=function(){b.textContent='Copié';setTimeout(function(){b.textContent='Copier'},1500)};
+    try{navigator.clipboard.writeText(el.textContent).then(done,function(){sel(el)})}catch(e){sel(el)}
+  });
+});
+function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+</script>
+
+</body></html>
